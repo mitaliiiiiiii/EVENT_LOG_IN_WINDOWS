@@ -79,36 +79,43 @@ Source IP / Workstation Name → From where
 Timestamp → When it happened
 Process Name → What triggered it
 👉 If you ignore these, you’re not analyzing—you’re just reading.
+
 🔑 Logon Types (Important for Security Analysis)
 Type 2 → Interactive (local login)
 Type 3 → Network (shared resources)
 Type 10 → Remote Desktop (RDP)
+
 👉 Why this matters:
 Type 10 login at odd time = possible remote attack
+
 ⚠️ Indicators of Suspicious Activity
 Multiple 4625 events in short time
 Login success after failures
 Log cleared (1102)
 Unknown account created (4720)
 Login at unusual hours
+
 👉 These are not “events”—these are signals
 🔗 Event Correlation (Real Skill)
 Don’t analyze logs individually. Build sequences.
 Example:
 
 4625 → 4625 → 4624 → 4720 → 7036
+
 👉 Meaning:
 Failed attempts
 Successful login
 Account created
 Service activity
 ➡️ Possible full compromise
+
 ⏱️ Timeline Analysis
 Steps:
 Arrange events by time
 Identify first suspicious activity
 Track sequence of actions
 Identify impact
+
 👉 Without timeline, you miss the attack story.
 💻 Advanced PowerShell Usage
 Instead of basic commands, show filtering:
@@ -118,20 +125,25 @@ Get-WinEvent -FilterHashtable @{
  ID=4625
  StartTime=(Get-Date).AddHours(-1)
 }
+
 👉 Counts failed logins:
 PowerShell
 (Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625}).Count
+
 👉 Extract usernames:
 PowerShell
 Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} | Select-Object -ExpandProperty Message
+
 🧪 Limitations of Event Logs
 Logs can be deleted (1102 event)
 High volume → hard to analyze manually
 Requires correlation tools for large environments
+
 🔄 Integration with SIEM
 Tools like:
 Splunk
 Graylog
+
 👉 Purpose:
 Centralized logging
 Real-time alerts
